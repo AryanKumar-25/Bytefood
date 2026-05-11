@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - BiteDash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-[#FDFDFD]">
+
+    <%- include('partials/navbar') %>
+
+    <main class="py-12">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h1 class="text-4xl font-extrabold text-[#111111] mb-12">Checkout</h1>
+            
+            <% if (locals.error) { %>
+                <div class="mb-8 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 font-bold rounded-r-xl flex items-center gap-3">
+                    <iconify-icon icon="lucide:alert-circle" class="text-2xl"></iconify-icon>
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/orders/place" method="POST">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Address Selection -->
+                        <div class="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-6">
+                            <h2 class="text-2xl font-extrabold text-[#111111]">Delivery Address</h2>
+                            <div class="space-y-4">
+                                <% if (addresses && addresses.length > 0) { %>
+                                    <% addresses.forEach((address, index) => { %>
+                                        <label class="address-option block p-6 rounded-2xl border-2 border-gray-100 cursor-pointer hover:border-[#FF4D2D] transition-all relative">
+                                            <input type="radio" name="address_id" value="<%= address.id %>" <%= index === 0 ? 'checked' : '' %> required class="absolute top-6 right-6 accent-[#FF4D2D]">
+                                            <div class="flex items-center gap-4">
+                                                <iconify-icon icon="lucide:<%= address.label === 'Home' ? 'home' : (address.label === 'Work' ? 'briefcase' : 'map-pin') %>" class="text-2xl text-[#FF4D2D]"></iconify-icon>
+                                                <div>
+                                                    <h4 class="font-bold text-[#111111]"><%= address.label %></h4>
+                                                    <p class="text-sm text-gray-700"><%= address.address_line %>, <%= address.city %></p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    <% }) %>
+                                <% } else { %>
+                                    <div class="p-8 text-center border-2 border-dashed border-gray-200 rounded-2xl">
+                                        <p class="text-gray-700 font-medium mb-4">No addresses found.</p>
+                                        <a href="/addresses/new?redirect=/checkout" class="text-[#FF4D2D] font-bold hover:underline">+ Add New Address</a>
+                                    </div>
+                                <% } %>
+                                <% if (addresses && addresses.length > 0) { %>
+                                    <a href="/addresses/new?redirect=/checkout" class="inline-block mt-4 text-[#FF4D2D] font-bold hover:underline text-sm">+ Add Another Address</a>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <style>
+                            .address-option:has(input:checked) { border-color: #FF4D2D; background-color: rgba(255, 77, 45, 0.05); }
+                        </style>
+
+                        <!-- Payment Method -->
+                        <div class="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-6">
+                            <h2 class="text-2xl font-extrabold text-[#111111]">Payment Method</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <label class="payment-option block p-4 rounded-xl border-2 border-gray-100 cursor-pointer hover:border-[#FF4D2D] transition-all relative">
+                                    <input type="radio" name="payment_method" value="CARD" required class="absolute top-4 right-4 accent-[#FF4D2D]">
+                                    <div class="flex flex-col items-center gap-3 py-2">
+                                        <iconify-icon icon="lucide:credit-card" class="text-3xl text-gray-600"></iconify-icon>
+                                        <span class="font-bold text-gray-600">Debit/Credit Card</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option block p-4 rounded-xl border-2 border-gray-100 cursor-pointer hover:border-[#FF4D2D] transition-all relative">
+                                    <input type="radio" name="payment_method" value="COD" required class="absolute top-4 right-4 accent-[#FF4D2D]">
+                                    <div class="flex flex-col items-center gap-3 py-2">
+                                        <iconify-icon icon="lucide:banknote" class="text-3xl text-gray-600"></iconify-icon>
+                                        <span class="font-bold text-gray-600">Cash on Delivery</span>
+                                    </div>
+                                </label>
+                                <label class="payment-option block p-4 rounded-xl border-2 border-gray-100 cursor-pointer hover:border-[#FF4D2D] transition-all relative">
+                                    <input type="radio" name="payment_method" value="UPI" required class="absolute top-4 right-4 accent-[#FF4D2D]">
+                                    <div class="flex flex-col items-center gap-3 py-2">
+                                        <iconify-icon icon="lucide:smartphone" class="text-3xl text-gray-600"></iconify-icon>
+                                        <span class="font-bold text-gray-600">UPI</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <style>
+                            .payment-option input:checked + div iconify-icon { color: #FF4D2D; }
+                            .payment-option input:checked + div span { color: #111111; }
+                            .payment-option:has(input:checked) { border-color: #FF4D2D; background-color: rgba(255, 77, 45, 0.05); }
+                        </style>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-6">
+                            <h3 class="text-2xl font-extrabold text-[#111111]">Order Summary</h3>
+                            <% 
+                                let subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                                let tax = 3.50;
+                                let total = subtotal + tax;
+                            %>
+                            <div class="space-y-4">
+                                <div class="flex justify-between font-medium text-gray-700">
+                                    <span>Subtotal</span>
+                                    <span class="text-[#111111] font-bold">$<%= subtotal.toFixed(2) %></span>
+                                </div>
+                                <div class="flex justify-between font-medium text-gray-700">
+                                    <span>Tax & Delivery</span>
+                                    <span class="text-[#111111] font-bold">$<%= tax.toFixed(2) %></span>
+                                </div>
+                            </div>
+                            <div class="h-px bg-gray-100"></div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xl font-extrabold text-[#111111]">Total</span>
+                                <span class="text-3xl font-extrabold text-[#FF4D2D]">$<%= total.toFixed(2) %></span>
+                            </div>
+                            <button type="submit" class="w-full py-5 bg-[#FF4D2D] text-white font-extrabold rounded-2xl shadow-xl shadow-[#FF4D2D]/30 hover:shadow-2xl hover:translate-y-[-2px] transition-all text-lg">
+                                Place Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

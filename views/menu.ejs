@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= restaurant.name %> Menu - BiteDash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-[#FDFDFD]">
+
+    <%- include('partials/navbar') %>
+
+    <main>
+        <!-- Restaurant Header -->
+        <section class="bg-white border-b border-gray-100 py-12">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row gap-10 items-start md:items-center">
+                    <div class="w-full md:w-80 h-56 rounded-[2.5rem] overflow-hidden shadow-2xl">
+                        <img src="<%= restaurant.image_url %>" alt="<%= restaurant.name %>" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 space-y-6">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3 py-1 bg-green-500 text-white rounded-lg text-sm font-bold flex items-center gap-1">
+                                <iconify-icon icon="lucide:star"></iconify-icon> <%= restaurant.rating %>
+                            </span>
+                            <span class="text-gray-600">•</span>
+                            <span class="text-gray-700 font-bold"><%= restaurant.delivery_time %></span>
+                        </div>
+                        <h1 class="text-5xl font-extrabold text-[#111111]"><%= restaurant.name %></h1>
+                        <p class="text-xl text-gray-700 font-medium"><%= restaurant.description %></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="py-12 pb-32">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <!-- Items List -->
+                    <div class="flex-1 space-y-16">
+                        <div>
+                            <h2 class="text-3xl font-extrabold text-[#111111] mb-10 flex items-center gap-3">
+                                Menu Items
+                                <span class="h-1 w-20 bg-[#FF4D2D] rounded-full"></span>
+                            </h2>
+                            <div class="grid grid-cols-1 gap-8">
+                                <% foodItems.forEach(item => { %>
+                                    <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 flex flex-col md:flex-row gap-8 hover:shadow-xl transition-all group">
+                                        <div class="flex-1 space-y-4">
+                                            <h3 class="text-2xl font-extrabold text-[#111111]"><%= item.name %></h3>
+                                            <p class="text-gray-700 font-medium leading-relaxed">
+                                                <%= item.description %>
+                                            </p>
+                                            <div class="text-2xl font-extrabold text-[#111111]">$<%= item.price %></div>
+                                        </div>
+                                        <div class="relative w-full md:w-48 h-48 rounded-3xl overflow-hidden shadow-lg group-hover:scale-105 transition-transform duration-500">
+                                            <img src="<%= item.image_url %>" alt="<%= item.name %>" class="w-full h-full object-cover">
+                                            <button onclick="addToCart(<%= item.id %>)" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-8 py-3 bg-white text-[#FF4D2D] font-extrabold rounded-xl shadow-xl hover:bg-[#FF4D2D] hover:text-white transition-all active:scale-95 border-2 border-transparent hover:border-white">
+                                                ADD
+                                            </button>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        async function addToCart(foodId) {
+            const response = await fetch('/cart/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ foodId, quantity: 1 })
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message);
+                location.reload();
+            } else {
+                if (result.message === 'Please login first') {
+                    window.location.href = '/login';
+                } else {
+                    alert(result.message);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

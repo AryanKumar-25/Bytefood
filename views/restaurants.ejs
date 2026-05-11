@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurants - BiteDash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-[#FDFDFD]">
+
+    <%- include('partials/navbar') %>
+
+    <main class="py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center gap-2 text-sm font-medium text-gray-600 mb-8">
+                <a href="/" class="hover:text-[#FF4D2D]">Home</a>
+                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                <span class="text-[#111111]">Restaurants</span>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Sidebar Filters -->
+                <aside class="w-full lg:w-72 space-y-10">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-[#111111] mb-6">Filters</h3>
+                        <div class="space-y-4">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="w-5 h-5 rounded-md border-gray-200 text-[#FF4D2D] focus:ring-[#FF4D2D]/20">
+                                <span class="text-gray-600 font-medium group-hover:text-[#FF4D2D]">Fast Delivery</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="w-5 h-5 rounded-md border-gray-200 text-[#FF4D2D] focus:ring-[#FF4D2D]/20">
+                                <span class="text-gray-600 font-medium group-hover:text-[#FF4D2D]">Ratings 4.0+</span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Restaurant List -->
+                <div class="flex-1">
+                    <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+                        <h1 class="text-3xl font-extrabold text-[#111111]">Available Restaurants</h1>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <% restaurants.forEach(restaurant => { %>
+                            <a href="/restaurants/<%= restaurant.id %>/menu" class="group block">
+                                <div class="relative mb-6 rounded-[2.5rem] overflow-hidden shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                    <img src="<%= restaurant.image_url %>" alt="<%= restaurant.name %>" class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute bottom-6 left-6 flex gap-2">
+                                        <div class="px-4 py-2 bg-white/90 backdrop-blur-md rounded-xl text-xs font-extrabold text-[#111111] shadow-lg uppercase"><%= restaurant.delivery_time %></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 px-2">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-2xl font-extrabold text-[#111111] group-hover:text-[#FF4D2D] transition-colors"><%= restaurant.name %></h3>
+                                        <div class="flex items-center gap-1 px-2 py-1 bg-green-500 text-white rounded-lg text-sm font-bold">
+                                            <iconify-icon icon="lucide:star" class="text-xs"></iconify-icon>
+                                            <%= restaurant.rating %>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700 font-medium"><%= restaurant.category %> • <%= restaurant.description %></p>
+                                </div>
+                            </a>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

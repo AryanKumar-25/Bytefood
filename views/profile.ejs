@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - BiteDash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-[#FDFDFD]">
+
+    <%- include('partials/navbar') %>
+
+    <main class="py-12">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+                <!-- User Sidebar -->
+                <aside class="lg:col-span-1 space-y-8">
+                    <div class="bg-white p-8 rounded-[3rem] border border-gray-100 shadow-sm text-center space-y-6">
+                        <div class="w-24 h-24 bg-[#FF4D2D]/10 rounded-full flex items-center justify-center mx-auto text-[#FF4D2D]">
+                            <iconify-icon icon="lucide:user" class="text-5xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-[#111111]"><%= user.name %></h2>
+                            <p class="text-gray-600 font-medium"><%= user.email %></p>
+                        </div>
+                        <button class="w-full py-3 border border-gray-100 rounded-2xl font-bold text-gray-600 hover:border-[#FF4D2D] hover:text-[#FF4D2D] transition-all">Edit Profile</button>
+                        <a href="/logout" class="block w-full py-3 bg-red-50 text-red-500 rounded-2xl font-bold hover:bg-red-100 transition-all">Log Out</a>
+                    </div>
+
+                    <nav class="bg-white p-4 rounded-[2.5rem] border border-gray-100 shadow-sm">
+                        <ul class="space-y-2">
+                            <li><a href="#orders" class="flex items-center gap-4 p-4 rounded-2xl bg-[#FF4D2D]/5 text-[#FF4D2D] font-bold"><iconify-icon icon="lucide:package"></iconify-icon> My Orders</a></li>
+                            <li><a href="#addresses" class="flex items-center gap-4 p-4 rounded-2xl text-gray-700 hover:bg-gray-50 font-bold transition-all"><iconify-icon icon="lucide:map-pin"></iconify-icon> Saved Addresses</a></li>
+                            <li><a href="/cart" class="flex items-center gap-4 p-4 rounded-2xl text-gray-700 hover:bg-gray-50 font-bold transition-all"><iconify-icon icon="lucide:shopping-cart"></iconify-icon> My Cart</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Content Area -->
+                <div class="lg:col-span-3 space-y-12">
+                    <!-- Recent Orders -->
+                    <section id="orders">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-3xl font-extrabold text-[#111111]">Recent Orders</h2>
+                            <a href="/orders" class="text-[#FF4D2D] font-bold hover:underline">View All</a>
+                        </div>
+                        
+                        <% if (orders && orders.length > 0) { %>
+                            <div class="space-y-6">
+                                <% orders.forEach(order => { %>
+                                    <div class="bg-white p-6 rounded-[2.5rem] border border-gray-100 shadow-sm flex flex-col md:flex-row gap-6 items-center">
+                                        <img src="<%= order.restaurant_image %>" class="w-20 h-20 rounded-2xl object-cover">
+                                        <div class="flex-1 space-y-1 text-center md:text-left">
+                                            <h4 class="text-xl font-extrabold text-[#111111]"><%= order.restaurant_name %></h4>
+                                            <p class="text-sm font-medium text-gray-600">Order #BD-<%= order.id %> • <%= new Date(order.created_at).toLocaleDateString() %></p>
+                                            <div class="text-lg font-extrabold text-[#FF4D2D]">$<%= order.total_amount %></div>
+                                        </div>
+                                        <div class="px-4 py-2 bg-gray-50 rounded-xl text-xs font-bold uppercase tracking-widest text-gray-700"><%= order.status %></div>
+                                        <a href="/track-order/<%= order.id %>" class="px-6 py-3 bg-[#111111] text-white font-bold rounded-xl hover:scale-105 transition-transform">Details</a>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        <% } else { %>
+                            <div class="p-12 text-center bg-white rounded-[3rem] border border-gray-100">
+                                <iconify-icon icon="lucide:package-open" class="text-6xl text-gray-100 mb-4"></iconify-icon>
+                                <p class="text-gray-600 font-medium">You haven't placed any orders yet.</p>
+                                <a href="/restaurants" class="mt-4 inline-block text-[#FF4D2D] font-bold hover:underline">Start Ordering</a>
+                            </div>
+                        <% } %>
+                    </section>
+
+                    <!-- Saved Addresses -->
+                    <section id="addresses">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-3xl font-extrabold text-[#111111]">Saved Addresses</h2>
+                            <a href="/addresses/new" class="px-6 py-3 bg-[#FF4D2D] text-white font-bold rounded-2xl shadow-lg shadow-[#FF4D2D]/30 hover:scale-105 transition-transform flex items-center gap-2">
+                                <iconify-icon icon="lucide:plus"></iconify-icon> Add New
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <% if (addresses && addresses.length > 0) { %>
+                                <% addresses.forEach(address => { %>
+                                    <div class="bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm space-y-6 group">
+                                        <div class="flex items-start justify-between">
+                                            <div class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-600 group-hover:bg-[#FF4D2D]/10 group-hover:text-[#FF4D2D] transition-all">
+                                                <iconify-icon icon="lucide:<%= address.label === 'Home' ? 'home' : (address.label === 'Work' ? 'briefcase' : 'map-pin') %>" class="text-2xl"></iconify-icon>
+                                            </div>
+                                            <div class="flex gap-2">
+                                                <button onclick="deleteAddress(<%= address.id %>)" class="w-10 h-10 rounded-xl bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all">
+                                                    <iconify-icon icon="lucide:trash-2"></iconify-icon>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xl font-extrabold text-[#111111]"><%= address.label %></h4>
+                                            <p class="text-gray-700 font-medium mt-2 leading-relaxed">
+                                                <%= address.address_line %><br>
+                                                <%= address.city %><%= address.zip_code ? ' - ' + address.zip_code : '' %><br>
+                                                <span class="text-xs text-gray-600">Phone: <%= address.phone %></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="col-span-2 p-12 text-center bg-white rounded-[3rem] border border-gray-100">
+                                    <iconify-icon icon="lucide:map-pin-off" class="text-6xl text-gray-100 mb-4"></iconify-icon>
+                                    <p class="text-gray-600 font-medium">No saved addresses found.</p>
+                                </div>
+                            <% } %>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script>
+        async function deleteAddress(id) {
+            if (!confirm('Are you sure you want to delete this address?')) return;
+            try {
+                const response = await fetch(`/addresses/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if (result.success) location.reload();
+                else alert('Failed to delete address');
+            } catch (err) {
+                console.error(err);
+                alert('An error occurred');
+            }
+        }
+    </script>
+</body>
+</html>

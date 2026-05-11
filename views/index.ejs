@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiteDash - Your favorite meals, delivered in flash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-[#FDFDFD]">
+
+    <%- include('partials/navbar') %>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8 animate-fade-in">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-[#FF4D2D]/10 rounded-full text-[#FF4D2D] font-bold text-sm">
+                            <iconify-icon icon="lucide:zap"></iconify-icon>
+                            <span>Fastest Delivery in Town</span>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-[#111111] leading-[1.1] tracking-tight">
+                            Your favorite meals, <span class="text-[#FF4D2D]">delivered in flash.</span>
+                        </h1>
+                        <p class="text-xl text-gray-700 font-medium max-w-lg leading-relaxed">
+                            Craving something delicious? We bring the best restaurants right to your doorstep with lightning speed.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <div class="flex-1 relative group">
+                                <iconify-icon icon="lucide:map-pin" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 text-xl group-focus-within:text-[#FF4D2D] transition-colors"></iconify-icon>
+                                <input type="text" placeholder="Enter your delivery address" class="w-full pl-12 pr-4 py-5 bg-white border border-gray-100 rounded-2xl focus:outline-none focus:border-[#FF4D2D] focus:ring-4 focus:ring-[#FF4D2D]/10 transition-all text-lg font-medium shadow-sm">
+                            </div>
+                            <button class="px-8 py-5 bg-[#FF4D2D] text-white font-bold rounded-2xl shadow-xl shadow-[#FF4D2D]/30 hover:shadow-2xl hover:translate-y-[-2px] transition-all active:scale-95 text-lg">
+                                Find Food
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative animate-fade-in stagger-1">
+                         <div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700 group">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=800" alt="Delicious Food" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Restaurants -->
+        <section class="py-24">
+            <div class="container mx-auto px-6">
+                <div class="flex items-center justify-between mb-12">
+                    <h2 class="text-4xl font-extrabold text-[#111111]">Featured Restaurants</h2>
+                    <a href="/restaurants" class="text-[#FF4D2D] font-bold flex items-center gap-2 group">
+                        Explore all
+                        <iconify-icon icon="lucide:arrow-right" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <% restaurants.forEach(restaurant => { %>
+                        <a href="/restaurants/<%= restaurant.id %>/menu" class="group block">
+                            <div class="relative mb-6 rounded-[2.5rem] overflow-hidden shadow-lg group-hover:shadow-2xl transition-all duration-500">
+                                <img src="<%= restaurant.image_url %>" alt="<%= restaurant.name %>" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                                <div class="absolute top-6 right-6 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-xs font-extrabold text-[#111111] shadow-lg">
+                                    <%= restaurant.delivery_time %>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-2xl font-extrabold text-[#111111] group-hover:text-[#FF4D2D] transition-colors"><%= restaurant.name %></h3>
+                                    <div class="flex items-center gap-1 px-2 py-1 bg-green-50 text-green-600 rounded-lg text-sm font-bold">
+                                        <iconify-icon icon="lucide:star" class="text-xs"></iconify-icon>
+                                        <%= restaurant.rating %>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 font-medium"><%= restaurant.description %></p>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>
